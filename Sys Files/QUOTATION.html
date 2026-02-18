@@ -92,6 +92,7 @@
             display: flex;
             flex-direction: column;
             padding: 0;
+            overflow: hidden;
         }
 
         .preview-content { 
@@ -207,10 +208,44 @@
         .sign-block { text-align: right; font-size: 13px; }
         .sign-img { width: 120px; height: auto; margin-bottom: -10px; }
 
+        /* --- Mobile Responsive Settings --- */
+        @media (max-width: 1024px) {
+            .main-wrapper {
+                flex-direction: column;
+                width: 100%;
+                align-items: center;
+                gap: 30px;
+            }
+            .form-container {
+                width: 95%;
+            }
+            .preview-container {
+                width: 100%;
+                height: auto;
+                min-height: 297mm;
+                overflow-x: auto; /* ටේබල් එක තිරයෙන් පිටතට යනවා නම් scroll කිරීමට */
+            }
+            /* දුරකථනයේදී Preview එක කුඩාවට පෙන්වීමට zoom කිරීම (විකල්ප) */
+            /* .preview-container { transform: scale(0.9); transform-origin: top center; } */
+        }
+
+        @media (max-width: 600px) {
+            .row { flex-direction: column; align-items: flex-start; gap: 5px; }
+            .row label { width: 100%; }
+            .row input { width: 100%; flex: none; }
+            .btn-group { flex-wrap: wrap; }
+            .preview-content { padding: 5mm 5mm 0 5mm; }
+            .logo-img, .footer-banner-img { width: 100%; }
+            .footer-signs { padding: 0 5mm 10px 5mm; }
+            .subject-bar { font-size: 15px; }
+            table { font-size: 11px; }
+            th, td { padding: 5px 3px !important; }
+        }
+
         @media print {
             @page { size: A4; margin: 0; }
             .form-container, .bottom-btns, .upload-section { display: none !important; }
-            .preview-container { width: 210mm; height: 297mm; border: none; margin: 0; box-shadow: none; }
+            .preview-container { width: 210mm; height: 297mm; border: none; margin: 0; box-shadow: none; display: flex !important; transform: none !important; }
             .main-wrapper { width: 100%; display: block; }
             body { margin: 0; background-color: #fff; }
             .subject-bar { background-color: #f0f4f8 !important; -webkit-print-color-adjust: exact; }
@@ -226,19 +261,19 @@
         <div class="form-content">
             <div class="row">
                 <label>Date:</label> <input type="text" id="in-date" value="" oninput="sync()">
-                <label style="width: 30px; text-align: right;">To:</label> <input type="text" id="in-to" value="Mr. Nilanga" oninput="sync()">
+                <label style="width: auto;">To:</label> <input type="text" id="in-to" value="Mr. Nilanga" oninput="sync()">
             </div>
             <div class="row">
                 <label>Customer Address:</label> <input type="text" id="in-address" value="ATG CEYLON (PVT) LTD, KATUNAYAKE." oninput="sync()">
             </div>
             <div class="row">
                 <label>PO No:</label> <input type="text" id="in-pono" placeholder="Enter PO No" oninput="sync()">
-                <label style="width: 60px; text-align: right;">RD No:</label> <input type="text" id="in-rdno" placeholder="Enter RD No" oninput="sync()">
+                <label style="width: auto;">RD No:</label> <input type="text" id="in-rdno" placeholder="Enter RD No" oninput="sync()">
             </div>
             <div class="row">
                 <label>Quotation No:</label> 
                 <input type="text" id="in-qno" value="SFG/2026/000" readonly style="background: #f0f0f0;">
-                <label style="width: 100px; font-size: 11px;"><input type="checkbox" id="chk-show-qno" onchange="sync()" checked> Show in Quote</label>
+                <label style="width: auto; font-size: 11px;"><input type="checkbox" id="chk-show-qno" onchange="sync()" checked> Show in Quote</label>
             </div>
             <div class="row">
                 <label>Subject:</label> <input type="text" id="in-subject" placeholder="Enter Subject" oninput="sync()" style="border: 1px solid #444; height: 30px;">
@@ -249,7 +284,7 @@
                 <div id="items-list">
                     <div class="item-entry">
                         <input type="text" class="i-desc" placeholder="Item Description" style="width: 95%; margin-bottom: 3px; font-size: 12px;" oninput="sync()">
-                        <div style="display:flex; gap: 8px; align-items: center; font-size: 12px;">
+                        <div style="display:flex; gap: 8px; align-items: center; font-size: 12px; flex-wrap: wrap;">
                             <div>Size: <input type="text" class="i-size" style="width: 45px;" oninput="sync()"></div>
                             <div class="hand-icons">
                                 <span class="hand-box"><input type="checkbox" class="i-left" onchange="sync()"> L</span>
@@ -269,7 +304,7 @@
             <div class="row" style="margin-top: 10px;">
                 <label>Value added Tax:</label> 
                 <input type="number" id="in-tax" value="0" oninput="sync()" style="width: 80px; flex: none;">
-                <label style="width: auto; font-size: 11px; margin-left: 10px;">
+                <label style="width: auto; font-size: 11px;">
                     <input type="checkbox" id="chk-show-tax" onchange="sync()"> Show in Quote
                 </label>
             </div>
@@ -286,7 +321,7 @@
             <div class="upload-section">
                 <label style="font-size: 12px; font-weight: bold;">Upload stamp:</label><br>
                 <div class="upload-controls">
-                    <input type="file" id="in-stamp-file" accept="image/*" onchange="handleStamp(event)" style="font-size: 11px;">
+                    <input type="file" id="in-stamp-file" accept="image/*" onchange="handleStamp(event)" style="font-size: 11px; width: 100%;">
                     <button class="btn-img-del" onclick="deleteStamp()">Delete Image</button>
                 </div>
             </div>
@@ -383,7 +418,6 @@
 </div>
 
 <script>
-    // ඔබ ලබාදුන් නව SCRIPT URL එක මෙහි ඇත
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxRiQ3Jrz3wqnZHXTjMq0-SwF8tbHzkgYqtf5vKYmz0r6mO8_-frRTgdj3FnQjkU66lyg/exec";
 
     let defaultTitle = document.title;
@@ -431,7 +465,7 @@
         div.className = 'item-entry';
         div.innerHTML = `
             <input type="text" class="i-desc" placeholder="Item Description" style="width: 95%; margin-bottom: 3px; font-size: 12px;" oninput="sync()">
-            <div style="display:flex; gap: 8px; align-items: center; font-size: 12px;">
+            <div style="display:flex; gap: 8px; align-items: center; font-size: 12px; flex-wrap: wrap;">
                 <div>Size: <input type="text" class="i-size" style="width: 45px;" oninput="sync()"></div>
                 <div class="hand-icons">
                     <span class="hand-box"><input type="checkbox" class="i-left" onchange="sync()"> L</span>
